@@ -37,15 +37,16 @@
 \makecvtitle
 
 \section{Experience}
-\cventry{2023--Present}{Co-founder \& CTO}{Railbird Inc.}{San Francisco, CA}{AI-powered analytics platform for competitive billiards (\colorhref{https://railbird.ai}{railbird.ai})}{Engineering | Languages: Rust/Python/TypeScript/Swift/Kotlin
+\cventry{2023--Present}{Co-founder \& CTO}{Railbird Inc.}{San Francisco, CA}{AI-powered analytics platform for competitive billiards (\colorhref{https://railbird.ai}{railbird.ai})}{Engineering | Languages: Rust/Python/TypeScript/Swift/Kotlin/Nix
   \begin{itemize}
     \item Led a team of 5 engineers across ML/CV, backend, and mobile, owning technical architecture and end-to-end delivery across iOS, Android, web, and watch companion apps.
-    \item Developed a calibration-free table geometry detection system that locates the playing surface from arbitrary camera angles without manual setup.
+    \item Developed calibration-free table geometry detection locating playing surfaces from arbitrary angles.
     \item Built a custom multi-object tracker and transformer models to track colliding, occluded billiard balls, detect shots, segment trajectories, and estimate cue-ball spin from 30\,fps video.
     \item Architected a shared Rust vision runtime running identical tracking and shot-parsing pipelines on GPUs (ONNX Runtime/TensorRT) and live on iOS (Core ML FP16) and Android (LiteRT INT8).
-    \item Built a portable headless Rust billiards physics simulator (PyO3/UniFFI bindings) supporting spin-aware shot modeling and position-play search.
+    \item Built a headless Rust billiards physics engine (PyO3/UniFFI) for spin-aware shot and position play.
     \item Designed a metadata-driven GraphQL query builder generating fields, filters, and aggregations from SQLAlchemy annotations and compiling filter/aggregation trees with automatic joins.
-    \item Implemented lossless live video upload with native iOS (Swift) and Android (Kotlin) video muxers, paired with a \colorhref{https://github.com/kedacore/keda}{KEDA} + \colorhref{https://github.com/hatchet-dev/hatchet}{Hatchet} autoscaling pipeline for video-processing workloads.
+    \item Implemented lossless live video upload with native iOS (Swift) and Android (Kotlin) video muxers.
+    \item Built reproducible dev, CI, and container pipelines with Nix flakes, uv2nix, and nix2container (layered CUDA/API OCI images) paired with a \colorhref{https://github.com/kedacore/keda}{KEDA} + \colorhref{https://github.com/hatchet-dev/hatchet}{Hatchet} video-processing autoscaler.
   \end{itemize}
 }
 \cventry{2019--2023}{Senior Software Engineer}{DFINITY Foundation}{San Francisco, CA}{Public blockchain that extends the internet with decentralized cloud computing}{Consensus Team | Languages: Rust/Haskell
@@ -82,8 +83,14 @@
 }
 
 \cvitem{Rust}{
-  \colorhref{https://github.com/colonelpanic8/dominion-arena}{dominion-arena}: headless Rust rules engine implementing every Dominion expansion, with a game server, web client, MCP agent runner, and neural PUCT search (\colorhref{https://github.com/colonelpanic8/tgg-dominion}{tgg-dominion}).
+  \colorhref{https://github.com/colonelpanic8/fork-assembler}{fork-assembler}: Rust CLI and Nix flake workflow for maintaining ordered stacks of live PR/topic branches against upstream with tracked, replayable conflict resolutions and hermetic pins.
+  \newline{}\colorhref{https://github.com/colonelpanic8/dominion-arena}{dominion-arena}: headless Rust rules engine implementing every Dominion expansion, with a game server, web client, MCP agent runner, and neural PUCT search (\colorhref{https://github.com/colonelpanic8/tgg-dominion}{tgg-dominion}).
   \newline{}\colorhref{https://github.com/rlrml/subtr-actor}{subtr-actor}: high-performance Rocket League replay-processing library with Rust, Python, and JS/WASM bindings, a browser replay/stats player, and analytics backend (\colorhref{https://github.com/rlrml/rocket-sense}{rocket-sense}).
+}
+
+\cvitem{Nix}{
+  \colorhref{https://github.com/colonelpanic8/dotfiles/tree/master/nixos}{NixOS fleet \& binary cache} (220+ GitHub stars): declarative multi-host NixOS/Home Manager flake featuring a self-hosted Harmonia binary cache, agenix secret management, custom overlays, and hermetic packaging for desktop and AI-agent tooling.
+  \newline{}Upstream \& flakes: 35+ merged PRs across \colorhref{https://github.com/NixOS/nixpkgs/pulls?q=author\%3Acolonelpanic8}{nixpkgs} and \colorhref{https://github.com/nix-community/home-manager/pulls?q=author\%3Acolonelpanic8}{home-manager} (\colorhref{https://github.com/NixOS/nixpkgs/pull/43550}{new packages}, \colorhref{https://github.com/nix-community/home-manager/pull/2180}{service modules}, \colorhref{https://github.com/NixOS/nixpkgs/pull/61218}{bug fixes}), plus Nix flake packaging across open-source projects.
 }
 
 \cvitem{Haskell}{
@@ -100,16 +107,11 @@
   \colorhref{https://github.com/colonelpanic8/mova}{mova}: mobile org-mode client built with React Native and TypeScript, featuring task capture, checklist editing, and recurring task support.
 }
 
-\cvitem{Nix}{
-  Dozens of merged PRs across \colorhref{https://github.com/NixOS/nixpkgs/pulls?q=author\%3Acolonelpanic8}{nixpkgs} and \colorhref{https://github.com/nix-community/home-manager/pulls?q=author\%3Acolonelpanic8}{home-manager}, including \colorhref{https://github.com/NixOS/nixpkgs/pull/43550}{new packages}, \colorhref{https://github.com/nix-community/home-manager/pull/2180}{service modules}, and \colorhref{https://github.com/NixOS/nixpkgs/pull/61218}{bug fixes}.
-  \newline{}\colorhref{https://github.com/colonelpanic8/dotfiles/tree/master/nixos}{NixOS configuration}: declarative multi-host system and desktop environment management.
-}
-
 \section{Technologies}
 \begin{center}
   \begin{tabular}{c@{\hspace{3.5em}}c@{\hspace{3.5em}}c@{\hspace{3.5em}}c}
     PyTorch   & ONNX / TensorRT & Core ML / LiteRT & FFmpeg       \\
-    GNU/Linux & Nix             & Kubernetes       & Terraform    \\
+    GNU/Linux & Nix / NixOS     & Kubernetes       & Terraform    \\
     GCP       & PostgreSQL      & Elasticsearch    & Kafka        \\
     GraphQL   & gRPC / Protobuf & WebRTC           & React Native
   \end{tabular}
