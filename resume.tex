@@ -12,10 +12,10 @@
 % \setlength{\makecvtitlenamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
 
 % personal data
-\newcommand\colorhref[3][blue]{\href{#2}{\textcolor{#1}{\underline{#3}}}}
+\newcommand\colorhref[3][blue]{\href{#2}{\textcolor{#1}{#3}}}
 \name{Ivan}{Malison}
 \title{Software Engineer}
-\address{100 Broderick St APT 401}{San Francisco, CA 94117}{United States}
+\address{San Francisco, CA}{United States}
 \phone[mobile]{+1~(301) 244-8534}
 \email{ivanmalison@gmail.com}
 \social[linkedin]{ivanmalison}
@@ -37,15 +37,15 @@
 \makecvtitle
 
 \section{Experience}
-\cventry{2023--Present}{Co-founder \& CTO}{Railbird Inc.}{San Francisco, CA}{AI-powered analytics platform for competitive billiards (\colorhref{https://railbird.ai}{railbird.ai})}{Engineering | Languages: Python/Rust/TypeScript
+\cventry{2023--Present}{Co-founder \& CTO}{Railbird Inc.}{San Francisco, CA}{AI-powered analytics platform for competitive billiards (\colorhref{https://railbird.ai}{railbird.ai})}{Engineering | Languages: Rust/Python/TypeScript/Swift/Kotlin
   \begin{itemize}
-    \item Led a team of 5 engineers.
+    \item Led a team of 5 engineers across ML/CV, backend, and mobile, owning technical architecture and end-to-end delivery across iOS, Android, web, and watch companion apps.
     \item Developed a calibration-free table geometry detection system that locates the playing surface from arbitrary camera angles without manual setup.
-    \item Built a bespoke multi-object tracking system using several custom models to robustly track small objects (billiard balls) that frequently collide with and occlude one another, requiring substantial departures from state-of-the-art methods.
-    \item Designed and trained custom transformer models that processed time-series ball position data to detect shots and to segment trajectories between collisions.
-    \item Designed a metadata-driven query builder that auto-generates selectable fields, filters, and aggregations from SQLAlchemy model annotations, and compiles GraphQL filter/aggregation trees into SQLAlchemy queries with automatic relationship joins.
-    \item Implemented a custom lossless live video upload system; oversaw mobile engineering and contributed native iOS (Swift)/Android (Kotlin) video muxer modules.
-    \item Created a custom \colorhref{https://github.com/kedacore/keda}{KEDA} + \colorhref{https://github.com/colonelpanic8/hatchet}{Hatchet} video-processing autoscaling system to dynamically scale expensive processing workloads.
+    \item Built a custom multi-object tracker and transformer models to track colliding, occluded billiard balls, detect shots, segment trajectories, and estimate cue-ball spin from 30\,fps video.
+    \item Architected a shared Rust vision runtime running identical tracking and shot-parsing pipelines on GPUs (ONNX Runtime/TensorRT) and live on iOS (Core ML FP16) and Android (LiteRT INT8).
+    \item Built a portable headless Rust billiards physics simulator (PyO3/UniFFI bindings) supporting spin-aware shot modeling and position-play search.
+    \item Designed a metadata-driven GraphQL query builder generating fields, filters, and aggregations from SQLAlchemy annotations and compiling filter/aggregation trees with automatic joins.
+    \item Implemented lossless live video upload with native iOS (Swift) and Android (Kotlin) video muxers, paired with a \colorhref{https://github.com/kedacore/keda}{KEDA} + \colorhref{https://github.com/hatchet-dev/hatchet}{Hatchet} autoscaling pipeline for video-processing workloads.
   \end{itemize}
 }
 \cventry{2019--2023}{Senior Software Engineer}{DFINITY Foundation}{San Francisco, CA}{Public blockchain that extends the internet with decentralized cloud computing}{Consensus Team | Languages: Rust/Haskell
@@ -57,13 +57,13 @@
     \item Redesigned the artifact pool's indexing scheme to expose fast access patterns while abstracting away persistence details and artifact garbage collection.
   \end{itemize}
 }
-\cventry{2017--2019}{Career Break --- Travel + Open-Source Development}{}{}{}{Rebuilt most of \colorhref{https://github.com/taffybar/taffybar}{taffybar} as the primary maintainer (700+ GitHub stars) | Active contributions to \colorhref{https://github.com/xmonad/xmonad}{xmonad} | \colorhref{https://github.com/NixOS/nixpkgs}{nixpkgs}}
+\cventry{2017--2019}{Career Break --- Travel + Open-Source Development}{}{}{}{Rebuilt most of \colorhref{https://github.com/taffybar/taffybar}{taffybar} as the primary maintainer (700+ GitHub stars); active contributions to \colorhref{https://github.com/xmonad/xmonad}{xmonad} and \colorhref{https://github.com/NixOS/nixpkgs}{nixpkgs}.}
 \cventry{2015--2017}{Software Engineer}{Uber Inc.}{San Francisco, CA}{}{Founding Uber Eats Backend Team | Languages: Go/Python
   \begin{itemize}
     \item Built core Uber Eats backend systems from the ground up, including order management, Elasticsearch-based menu search, and billing.
     \item Traveled to Toronto as the primary backend engineer supporting the operational launch of Uber Eats in its first city, validating billing and payment processing in real time as orders came in.
     \item Co-designed and implemented a highly available, datacenter-aware service and client library for persistent distributed timers backed by a distributed hash ring.
-    \item Implemented a Go ODM abstraction layer for Cassandra on top of the \colorhref{https://github.com/gocql/gocql}{gocql} driver.
+    \item Implemented a Go ODM abstraction layer for Cassandra on top of the \colorhref{https://github.com/apache/cassandra-gocql-driver}{gocql} driver.
     \item Improved Go client libraries for a custom transport protocol (\colorhref{https://github.com/uber/tchannel-go}{tchannel-go}) with utilities for automatic request handling, crash detection, and metric reporting used across multiple teams.
   \end{itemize}
 }
@@ -77,63 +77,46 @@
 
 \section{Projects}
 
-\cvitem{Haskell}{
-  \colorhref{https://github.com/taffybar/taffybar}{taffybar}: primary maintainer of a broadly used status bar often paired with xmonad.
-  \newline{}\colorhref{https://github.com/rblaze/haskell-dbus/pull/15}{haskell-dbus}: added Template Haskell-based programmatic client generation for DBus interfaces.
-}
-
-\cvitem{Python}{
-  \colorhref{https://github.com/rlrml/rlrml}{rlrml} (Rocket League Replay Machine Learning): developed custom models to estimate player skill from time-series replay data.
-  \newline{}\colorhref{https://github.com/kevin1024/vcrpy/graphs/contributors}{VCR.py}: rebuilt the request interception system; became a maintainer and modernized the codebase.
+\cvitem{Rust/Kotlin}{
+  \colorhref{https://github.com/colonelpanic8/freefall}{freefall} (450+ GitHub stars): native Linux (Wayland/X11), Windows, Android, and Wear OS client for OpenAI Skydive built with Rust, Kotlin, and WebRTC for real-time voice/text, screen streaming, click-through overlays, and live app control.
 }
 
 \cvitem{Rust}{
-  \colorhref{https://github.com/rlrml/subtr-actor}{subtr-actor}: high-performance replay-processing library that converts Rocket League actor-stream replay data into structured formats for analysis and ML.
-  \newline{}\colorhref{https://github.com/colonelpanic8/git-sync-rs}{git-sync-rs}: automatic git repository synchronization tool with file watching, debouncing, and SSH authentication.
-  \newline{}\colorhref{https://github.com/colonelpanic8/lastfm-edit}{lastfm-edit}: Rust crate for programmatic editing of Last.fm scrobbles via web scraping.
+  \colorhref{https://github.com/colonelpanic8/dominion-arena}{dominion-arena}: headless Rust rules engine implementing every Dominion expansion, with a game server, web client, MCP agent runner, and neural PUCT search (\colorhref{https://github.com/colonelpanic8/tgg-dominion}{tgg-dominion}).
+  \newline{}\colorhref{https://github.com/rlrml/subtr-actor}{subtr-actor}: high-performance Rocket League replay-processing library with Rust, Python, and JS/WASM bindings, a browser replay/stats player, and analytics backend (\colorhref{https://github.com/rlrml/rocket-sense}{rocket-sense}).
 }
 
-\cvitem{Go}{
-  \colorhref{https://github.com/hatchet-dev/hatchet/pull/2950}{hatchet}: implemented automatic reuse of idempotency keys after workflows reach terminal status, with configurable TTL and concurrency tests.
-  \newline{}\colorhref{https://github.com/vektra/mockery/pull/93}{mockery}: refactored import generation to be much more robust, closing 5 open issues.
+\cvitem{Haskell}{
+  \colorhref{https://github.com/taffybar/taffybar}{taffybar}: primary maintainer of a widely used tiling-WM status bar (700+ GitHub stars).
+  \newline{}\colorhref{https://github.com/rblaze/haskell-dbus/pull/15}{haskell-dbus}: added Template Haskell programmatic client generation for DBus interfaces.
 }
 
-\cvitem{C}{
-  \colorhref{https://github.com/yshui/picom/pull/1498}{picom}: contributed spring physics animation support to the X11/Wayland compositor.
-}
-
-\cvitem{Nix}{
-  Dozens of merged PRs across \colorhref{https://github.com/NixOS/nixpkgs/pulls?q=author\%3Acolonelpanic8}{nixpkgs} and \colorhref{https://github.com/nix-community/home-manager/pulls?q=author\%3Acolonelpanic8}{home-manager}, including \colorhref{https://github.com/NixOS/nixpkgs/pull/43550}{new packages}, \colorhref{https://github.com/nix-community/home-manager/pull/2180}{service modules}, and \colorhref{https://github.com/NixOS/nixpkgs/pull/61218}{bug fixes}.
-  \newline{}\colorhref{https://github.com/colonelpanic8/dotfiles/tree/master/nixos}{NixOS configuration}: declarative system and desktop environment management.
-}
-
-\cvitem{Emacs Lisp}{
-  \colorhref{https://github.com/colonelpanic8/org-project-capture}{org-project-capture}
-  | \colorhref{https://github.com/colonelpanic8/org-window-habit}{org-window-habit}
-  | \colorhref{https://github.com/colonelpanic8/multi-line}{multi-line}
-  | \colorhref{https://ivanmalison.github.io/dotfiles/}{literate config}
+\cvitem{Python}{
+  \colorhref{https://github.com/kevin1024/vcrpy/graphs/contributors}{VCR.py}: rebuilt the request interception system, became a maintainer, and modernized it.
+  \newline{}\colorhref{https://github.com/rlrml/rlrml}{rlrml} (Rocket League Replay Machine Learning): developed custom models to estimate player skill from time-series replay data.
 }
 
 \cvitem{React Native/TS}{
   \colorhref{https://github.com/colonelpanic8/mova}{mova}: mobile org-mode client built with React Native and TypeScript, featuring task capture, checklist editing, and recurring task support.
 }
 
-\cvitem{Android}{
-  \colorhref{https://github.com/orgzly/orgzly-android/pull/173}{orgzly}: implemented the first version of the Git synchronization system.
+\cvitem{Nix}{
+  Dozens of merged PRs across \colorhref{https://github.com/NixOS/nixpkgs/pulls?q=author\%3Acolonelpanic8}{nixpkgs} and \colorhref{https://github.com/nix-community/home-manager/pulls?q=author\%3Acolonelpanic8}{home-manager}, including \colorhref{https://github.com/NixOS/nixpkgs/pull/43550}{new packages}, \colorhref{https://github.com/nix-community/home-manager/pull/2180}{service modules}, and \colorhref{https://github.com/NixOS/nixpkgs/pull/61218}{bug fixes}.
+  \newline{}\colorhref{https://github.com/colonelpanic8/dotfiles/tree/master/nixos}{NixOS configuration}: declarative multi-host system and desktop environment management.
 }
 
 \section{Technologies}
 \begin{center}
-  \begin{tabular}{c@{\hspace{4em}}c@{\hspace{4em}}c@{\hspace{4em}}c}
-    GNU/Linux               & Nix          & Kubernetes    & PostgreSQL    \\
-    PyTorch                 & SQLAlchemy   & GraphQL       & Elasticsearch \\
-    Cassandra               & Kafka        & GCP           & Terraform     \\
-    Docker/Containers      & React Native & gRPC/Protobuf & FFmpeg
+  \begin{tabular}{c@{\hspace{3.5em}}c@{\hspace{3.5em}}c@{\hspace{3.5em}}c}
+    PyTorch   & ONNX / TensorRT & Core ML / LiteRT & FFmpeg       \\
+    GNU/Linux & Nix             & Kubernetes       & Terraform    \\
+    GCP       & PostgreSQL      & Elasticsearch    & Kafka        \\
+    GraphQL   & gRPC / Protobuf & WebRTC           & React Native
   \end{tabular}
 \end{center}
 
 \section{Education}
-\cventry{2008--2012}{Bachelor of Mathematics}{Reed College}{Portland, Oregon}{}{
+\cventry{2008--2012}{Bachelor of Mathematics}{Reed College}{Portland, OR}{}{
   \colorhref{https://github.com/colonelpanic8/Thesis/blob/master/thesis.pdf?raw=true}{Graph Algorithms on Graphics Processing Units: The Shortest Path Problem}
 }
 
